@@ -1,0 +1,152 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.loginForm {
+  width: 100%;
+  max-width: 400px;
+  
+  .formGroup {
+    margin-bottom: $spacing-lg;
+    
+    .label {
+      display: block;
+      margin-bottom: $spacing-sm;
+      font-size: $font-size-sm;
+      font-weight: 600;
+      color: $gray-dark;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .input {
+      @include input-style;
+      color: $black;
+      
+      &::placeholder {
+        color: $gray-medium;
+      }
+      
+      &.inputError {
+        border-color: $error-color;
+        box-shadow: 0 0 0 3px rgba($error-color, 0.1);
+      }
+      
+      &:disabled {
+        background-color: #f9fafb;
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+    }
+    
+    .passwordContainer {
+      position: relative;
+      
+      .passwordInput {
+        padding-right: 3rem;
+      }
+      
+      .passwordToggle {
+        position: absolute;
+        right: $spacing-sm;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: $spacing-xs;
+        border-radius: $border-radius-sm;
+        transition: background-color 0.2s ease;
+        
+        &:hover:not(:disabled) {
+          background-color: rgba($gray-medium, 0.1);
+        }
+        
+        &:disabled {
+          cursor: not-allowed;
+          opacity: 0.5;
+        }
+      }
+    }
+    
+    .errorText {
+      display: block;
+      margin-top: $spacing-xs;
+      font-size: $font-size-sm;
+      color: $error-color;
+      font-weight: 500;
+    }
+  }
+  
+  .globalError {
+    background-color: rgba($error-color, 0.1);
+    border: 1px solid rgba($error-color, 0.3);
+    border-radius: $border-radius-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-lg;
+    color: $error-color;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    text-align: center;
+  }
+  
+  .submitButton {
+    @include button-style($primary-color);
+    width: 100%;
+    padding: $spacing-md;
+    font-size: $font-size-base;
+    font-weight: 600;
+    margin-bottom: $spacing-md;
+    
+    &:disabled {
+      background-color: $gray-medium;
+      cursor: not-allowed;
+      transform: none;
+      
+      &:hover {
+        background-color: $gray-medium;
+        transform: none;
+      }
+    }
+    
+    .loadingSpinner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: $spacing-sm;
+      
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid transparent;
+        border-top: 2px solid currentColor;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+    }
+  }
+  
+  .forgotPassword {
+    background: none;
+    border: none;
+    color: $primary-color;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+    
+    &:hover:not(:disabled) {
+      color: color.adjust($primary-color, $lightness: -15%);
+    }
+    
+    &:disabled {
+      color: $gray-medium;
+      cursor: not-allowed;
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

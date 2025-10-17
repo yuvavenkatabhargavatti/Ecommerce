@@ -1,0 +1,161 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.contact {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: $spacing-xxl 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: $spacing-xxl;
+
+  h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+
+    @include mobile {
+      font-size: 2rem;
+    }
+  }
+
+  p {
+    font-size: 1.2rem;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-xxl;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+  }
+}
+
+.contactInfo {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.infoCard {
+  background: $white;
+  padding: $spacing-xl;
+  border-radius: $border-radius-lg;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid $gray-light;
+
+  .icon {
+    font-size: 3rem;
+    margin-bottom: $spacing-lg;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  p {
+    color: $text-secondary;
+    margin-bottom: $spacing-sm;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .chatButton {
+    @include button-style($primary-color, $white, 'small');
+    border: none;
+    cursor: pointer;
+    margin-top: $spacing-md;
+  }
+}
+
+.contactForm {
+  background: $white;
+  padding: $spacing-xxl;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid $gray-light;
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-xl;
+    text-align: center;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+
+  label {
+    font-weight: 600;
+    color: $text-primary;
+    font-size: 0.95rem;
+  }
+
+  input, textarea {
+    padding: $spacing-md;
+    border: 2px solid $gray-light;
+    border-radius: $border-radius-md;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 3px alpha($primary-color, 0.1);
+    }
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    font-family: inherit;
+  }
+}
+
+.submitButton {
+  @include button-style($primary-color, $white, 'large');
+  border: none;
+  cursor: pointer;
+  margin-top: $spacing-md;
+  align-self: flex-start;
+
+  &:hover {
+    background: darken-color($primary-color, 10%);
+  }
+}

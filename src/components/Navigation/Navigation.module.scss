@@ -1,0 +1,104 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.navigation {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: $spacing-md 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+  @include flex-between;
+  
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-md;
+    padding: 0 $spacing-md;
+  }
+}
+
+.logo {
+  h2 {
+    margin: 0;
+    color: $primary-color;
+    font-size: $font-size-xl;
+    font-weight: 700;
+  }
+}
+
+.navLinks {
+  display: flex;
+  gap: $spacing-lg;
+  
+  @include mobile {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $spacing-md;
+  }
+}
+
+.navLink {
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius-md;
+  color: $text-primary;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  
+  &:hover {
+    background: alpha($primary-color, 0.1);
+    color: $primary-color;
+    transform: translateY(-2px);
+  }
+  
+  &.active {
+    background: $primary-color;
+    color: $white;
+    box-shadow: 0 4px 15px alpha($primary-color, 0.3);
+    
+    &:hover {
+      background: darken-color($primary-color, 5%);
+      color: $white;
+    }
+  }
+}
+
+.chatButton {
+  @include button-style(#10b981, $white, 'small');
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: darken-color(#10b981, 10%);
+    transform: translateY(-1px);
+  }
+}
+
+.userSection {
+  @include flex-center;
+  gap: $spacing-md;
+  
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+}
+
+.welcomeText {
+  color: $text-primary;
+  font-weight: 500;
+  font-size: $font-size-sm;
+  
+  @include mobile {
+    text-align: center;
+  }
+}

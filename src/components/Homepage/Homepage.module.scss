@@ -1,0 +1,473 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.homepage {
+  min-height: 100vh;
+  
+  .loading {
+    @include flex-center;
+    flex-direction: column;
+    min-height: 50vh;
+    gap: $spacing-lg;
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid $gray-light;
+      border-top: 4px solid $primary-color;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    p {
+      color: $text-secondary;
+      font-size: $font-size-lg;
+    }
+  }
+  
+  .hero {
+    @include card-style;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    color: $white;
+    margin-bottom: $spacing-xxl;
+    padding: $spacing-xxl;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+      animation: float 20s infinite linear;
+    }
+    
+    .heroContent {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+      
+      h1 {
+        font-size: 3rem;
+        margin-bottom: $spacing-lg;
+        font-weight: 700;
+        
+        @include mobile {
+          font-size: 2rem;
+        }
+      }
+      
+      p {
+        font-size: $font-size-xl;
+        margin-bottom: $spacing-xxl;
+        opacity: 0.9;
+        
+        @include mobile {
+          font-size: $font-size-lg;
+        }
+      }
+      
+      .heroStats {
+        display: flex;
+        justify-content: center;
+        gap: $spacing-xxl;
+        margin-bottom: $spacing-xxl;
+        
+        @include mobile {
+          flex-direction: column;
+          gap: $spacing-lg;
+        }
+        
+        .stat {
+          text-align: center;
+          
+          .statNumber {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: $spacing-xs;
+          }
+          
+          .statLabel {
+            font-size: $font-size-sm;
+            opacity: 0.8;
+          }
+        }
+      }
+    }
+    
+    .heroImage {
+      margin-top: $spacing-xxl;
+      
+      .platformLogos {
+        display: flex;
+        justify-content: center;
+        gap: $spacing-lg;
+        flex-wrap: wrap;
+        
+        .platformLogo {
+          padding: $spacing-md $spacing-lg;
+          border-radius: $border-radius-lg;
+          color: $white;
+          font-weight: 600;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+          animation: bounce 2s infinite;
+          
+          &:nth-child(2) { animation-delay: 0.2s; }
+          &:nth-child(3) { animation-delay: 0.4s; }
+          &:nth-child(4) { animation-delay: 0.6s; }
+          &:nth-child(5) { animation-delay: 0.8s; }
+        }
+      }
+    }
+  }
+  
+  section {
+    margin-bottom: $spacing-xxl;
+    padding: 0 $spacing-lg;
+    
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: $spacing-xxl;
+      color: $text-primary;
+      
+      @include mobile {
+        font-size: 1.5rem;
+        margin-bottom: $spacing-lg;
+      }
+    }
+  }
+  
+  .dealsOfTheDay {
+    .dealsGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: $spacing-lg;
+      max-width: 1200px;
+      margin: 0 auto;
+      
+      .dealCard {
+        @include card-style;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-5px);
+        }
+        
+        .dealTimer {
+          position: absolute;
+          top: $spacing-sm;
+          left: $spacing-sm;
+          background: $error-color;
+          color: $white;
+          padding: $spacing-xs $spacing-sm;
+          border-radius: $border-radius-sm;
+          font-weight: bold;
+          z-index: 2;
+        }
+        
+        .dealBadge {
+          position: absolute;
+          top: $spacing-sm;
+          right: $spacing-sm;
+          background: $success-color;
+          color: $white;
+          padding: $spacing-xs $spacing-sm;
+          border-radius: $border-radius-sm;
+          font-weight: bold;
+          z-index: 2;
+        }
+        
+        .dealImage {
+          width: 100%;
+          height: 200px;
+          object-fit: cover;
+        }
+        
+        .dealInfo {
+          padding: $spacing-lg;
+          
+          h3 {
+            margin-bottom: $spacing-md;
+            color: $text-primary;
+          }
+          
+          .dealPrices {
+            display: flex;
+            align-items: center;
+            gap: $spacing-sm;
+            margin-bottom: $spacing-md;
+            
+            .dealPrice {
+              font-size: $font-size-xl;
+              font-weight: bold;
+              color: $primary-color;
+            }
+            
+            .originalPrice {
+              text-decoration: line-through;
+              color: $text-secondary;
+            }
+          }
+          
+          .dealProgress {
+            margin-bottom: $spacing-lg;
+            
+            .progressBar {
+              width: 100%;
+              height: 8px;
+              background: $gray-light;
+              border-radius: 4px;
+              overflow: hidden;
+              margin-bottom: $spacing-xs;
+              
+              .progress {
+                height: 100%;
+                background: linear-gradient(90deg, $success-color, $primary-color);
+                transition: width 0.3s ease;
+              }
+            }
+            
+            span {
+              font-size: $font-size-sm;
+              color: $text-secondary;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .categories {
+    .categoryGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: $spacing-lg;
+      max-width: 1200px;
+      margin: 0 auto;
+      
+      .categoryCard {
+        @include card-style;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .categoryIcon {
+          font-size: 3rem;
+          margin-bottom: $spacing-md;
+        }
+        
+        h3 {
+          margin-bottom: $spacing-sm;
+          color: $text-primary;
+        }
+        
+        p {
+          color: $text-secondary;
+          font-size: $font-size-sm;
+        }
+      }
+    }
+  }
+  
+  .productsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: $spacing-lg;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .viewMore {
+    text-align: center;
+    margin-top: $spacing-xxl;
+  }
+  
+  .platformShowcase {
+    .platformCards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: $spacing-lg;
+      max-width: 1200px;
+      margin: 0 auto;
+      
+      .platformCard {
+        @include card-style;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-5px);
+        }
+        
+        .platformHeader {
+          padding: $spacing-lg;
+          color: $white;
+          text-align: center;
+          
+          h3 {
+            margin: 0;
+            font-size: $font-size-xl;
+          }
+        }
+        
+        .platformContent {
+          padding: $spacing-lg;
+          
+          p {
+            margin-bottom: $spacing-lg;
+            color: $text-secondary;
+          }
+          
+          .platformStats {
+            display: flex;
+            flex-direction: column;
+            gap: $spacing-xs;
+            margin-bottom: $spacing-lg;
+            
+            span {
+              font-size: $font-size-sm;
+              color: $text-secondary;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .benefits {
+    .benefitsGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: $spacing-lg;
+      max-width: 1200px;
+      margin: 0 auto;
+      
+      .benefit {
+        @include card-style;
+        text-align: center;
+        transition: transform 0.3s ease;
+        
+        &:hover {
+          transform: translateY(-5px);
+        }
+        
+        .benefitIcon {
+          font-size: 3rem;
+          margin-bottom: $spacing-lg;
+        }
+        
+        h3 {
+          margin-bottom: $spacing-md;
+          color: $text-primary;
+        }
+        
+        p {
+          color: $text-secondary;
+          line-height: 1.6;
+        }
+      }
+    }
+  }
+}
+
+// Categories Section
+.categoriesSection {
+  padding: $spacing-xxl 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: $text-secondary;
+    margin-bottom: $spacing-xxl;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-xl;
+  padding: 0 $spacing-lg;
+
+  @include mobile {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-lg;
+    padding: 0 $spacing-md;
+  }
+}
+
+.categoryCard {
+  background: $white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid $gray-light;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    border-color: $primary-color;
+  }
+
+  .categoryIcon {
+    font-size: 3rem;
+    margin-bottom: $spacing-lg;
+    display: block;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-sm;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 0.9rem;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

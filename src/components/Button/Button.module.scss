@@ -1,0 +1,64 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.button {
+  &.primary {
+    @include button-style($primary-color, $white, 'medium');
+    
+    &.small {
+      @include button-style($primary-color, $white, 'small');
+    }
+    
+    &.large {
+      @include button-style($primary-color, $white, 'large');
+    }
+  }
+  
+  &.secondary {
+    @include button-style($secondary-color, $white, 'medium');
+    
+    &.small {
+      @include button-style($secondary-color, $white, 'small');
+    }
+    
+    &.large {
+      @include button-style($secondary-color, $white, 'large');
+    }
+  }
+  
+  &.success {
+    @include button-style($success-color, $white, 'medium');
+    
+    &.small {
+      @include button-style($success-color, $white, 'small');
+    }
+    
+    &.large {
+      @include button-style($success-color, $white, 'large');
+    }
+  }
+  
+  &.warning {
+    @include button-style($warning-color, $white, 'medium');
+    
+    &.small {
+      @include button-style($warning-color, $white, 'small');
+    }
+    
+    &.large {
+      @include button-style($warning-color, $white, 'large');
+    }
+  }
+  
+  &.danger {
+    @include button-style($error-color, $white, 'medium');
+    
+    &.small {
+      @include button-style($error-color, $white, 'small');
+    }
+    
+    &.large {
+      @include button-style($error-color, $white, 'large');
+    }
+  }
+}

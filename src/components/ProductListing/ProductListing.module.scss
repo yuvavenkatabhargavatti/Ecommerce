@@ -1,0 +1,286 @@
+@use 'sass:color';
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.productListing {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: $spacing-lg;
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid $gray-light;
+    border-top: 4px solid $primary-color;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 1.1rem;
+  }
+}
+
+.header {
+  background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+  color: $white;
+  padding: $spacing-xxl 0;
+  text-align: center;
+
+  .headerContent {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-lg;
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: $spacing-md;
+
+      @include mobile {
+        font-size: 2rem;
+      }
+    }
+
+    p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin: 0;
+    }
+  }
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: $spacing-xxl $spacing-lg;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: $spacing-xxl;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    gap: $spacing-lg;
+  }
+
+  @include mobile {
+    padding: $spacing-lg $spacing-md;
+  }
+}
+
+.sidebar {
+  background: $white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  height: fit-content;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid $gray-light;
+
+  @include tablet {
+    order: 2;
+  }
+}
+
+.filterSection {
+  margin-bottom: $spacing-xxl;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $spacing-lg;
+    border-bottom: 2px solid $primary-color;
+    padding-bottom: $spacing-sm;
+  }
+}
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.categoryItem {
+  background: none;
+  border: none;
+  padding: $spacing-md;
+  text-align: left;
+  border-radius: $border-radius-md;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  color: $text-secondary;
+  font-size: 0.95rem;
+
+  &:hover {
+    background: $gray-light;
+    color: $text-primary;
+  }
+
+  &.active {
+    background: $primary-color;
+    color: $white;
+    font-weight: 600;
+  }
+}
+
+.priceRange {
+  .rangeSlider {
+    width: 100%;
+    margin-bottom: $spacing-sm;
+    appearance: none;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: $gray-light;
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: $primary-color;
+      cursor: pointer;
+    }
+
+    &::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: $primary-color;
+      cursor: pointer;
+      border: none;
+    }
+  }
+
+  .priceLabels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: $text-secondary;
+    font-weight: 600;
+  }
+}
+
+.mainContent {
+  @include tablet {
+    order: 1;
+  }
+}
+
+.controls {
+  display: flex;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xxl;
+  align-items: center;
+  flex-wrap: wrap;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-md;
+    align-items: stretch;
+  }
+}
+
+.searchBar {
+  flex: 1;
+  min-width: 300px;
+
+  @include mobile {
+    min-width: auto;
+  }
+}
+
+.searchInput {
+  width: 100%;
+  padding: $spacing-md $spacing-lg;
+  border: 2px solid $gray-light;
+  border-radius: $border-radius-md;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px alpha($primary-color, 0.1);
+  }
+
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+.sortSelect {
+  padding: $spacing-md $spacing-lg;
+  border: 2px solid $gray-light;
+  border-radius: $border-radius-md;
+  font-size: 1rem;
+  background: $white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+  }
+}
+
+.resultsCount {
+  color: $text-secondary;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $spacing-xl;
+
+  @include tablet {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: $spacing-lg;
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: $spacing-md;
+  }
+}
+
+.noProducts {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: $spacing-xxl;
+  color: $text-secondary;
+
+  h3 {
+    font-size: 1.5rem;
+    margin-bottom: $spacing-md;
+    color: $text-primary;
+  }
+
+  p {
+    font-size: 1rem;
+    margin: 0;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

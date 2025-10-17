@@ -1,0 +1,346 @@
+@use 'sass:color';
+@use 'sass:math';
+@use './variables' as *;
+
+// Advanced SASS Functions
+@function rem($pixels) {
+  @return #{math.div($pixels, 16)}rem;
+}
+
+@function lighten-color($color, $amount: 10%) {
+  @return color.adjust($color, $lightness: $amount);
+}
+
+@function darken-color($color, $amount: 10%) {
+  @return color.adjust($color, $lightness: -$amount);
+}
+
+@function alpha($color, $opacity) {
+  @return color.adjust($color, $alpha: -(1 - $opacity));
+}
+
+// Advanced Form Mixins
+@mixin input-style($border-color: $gray-medium, $focus-color: $primary-color) {
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  border: 2px solid $border-color;
+  border-radius: $border-radius-md;
+  font-size: $font-size-base;
+  background: $white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:focus {
+    outline: none;
+    border-color: $focus-color;
+    box-shadow: 0 0 0 3px alpha($focus-color, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  &::placeholder {
+    color: $gray-medium;
+    transition: color 0.3s ease;
+  }
+  
+  &:focus::placeholder {
+    color: alpha($gray-medium, 0.6);
+  }
+  
+  &:invalid {
+    border-color: $error-color;
+    animation: shake 0.5s ease-in-out;
+  }
+  
+  &.success {
+    border-color: $success-color;
+  }
+}
+
+@mixin button-style($bg-color: $primary-color, $text-color: $white, $size: 'medium') {
+  @if $size == 'small' {
+    padding: rem(8) rem(16);
+    font-size: $font-size-sm;
+  } @else if $size == 'large' {
+    padding: rem(16) rem(32);
+    font-size: $font-size-lg;
+  } @else {
+    padding: $spacing-sm $spacing-lg;
+    font-size: $font-size-base;
+  }
+  
+  background: linear-gradient(135deg, $bg-color, lighten-color($bg-color, 5%));
+  color: $text-color;
+  border: none;
+  border-radius: $border-radius-md;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, alpha($white, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+  
+  &:hover {
+    background: linear-gradient(135deg, darken-color($bg-color, 8%), lighten-color($bg-color, 3%));
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px alpha($bg-color, 0.3);
+    
+    &::before {
+      left: 100%;
+    }
+  }
+  
+  &:active {
+    transform: translateY(-1px) scale(1.01);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    
+    &:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+}
+
+@mixin card-style($padding: $spacing-lg, $shadow: true, $hover-lift: true) {
+  background: $white;
+  border-radius: $border-radius-lg;
+  padding: $padding;
+  
+  @if $shadow {
+    box-shadow: 
+      0 4px 6px alpha($black, 0.07),
+      0 1px 3px alpha($black, 0.1);
+  }
+  
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  @if $hover-lift {
+    &:hover {
+      @if $shadow {
+        box-shadow: 
+          0 20px 25px alpha($black, 0.1),
+          0 10px 10px alpha($black, 0.04);
+      }
+      transform: translateY(-4px);
+    }
+  }
+}
+
+@mixin progress-bar($height: 8px, $bg-color: $gray-light, $fill-color: $primary-color) {
+  width: 100%;
+  height: $height;
+  background: $bg-color;
+  border-radius: #{math.div($height, 2)};
+  overflow: hidden;
+  position: relative;
+  
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, $fill-color, lighten-color($fill-color, 15%));
+    border-radius: inherit;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        alpha($white, 0.4),
+        transparent
+      );
+      animation: shimmer 2s infinite;
+    }
+  }
+}
+
+// Animation Mixins
+@mixin fadeIn($duration: 0.3s, $delay: 0s) {
+  opacity: 0;
+  animation: fadeInAnimation $duration ease forwards $delay;
+}
+
+@mixin slideIn($direction: 'up', $distance: 30px, $duration: 0.3s, $delay: 0s) {
+  opacity: 0;
+  
+  @if $direction == 'up' {
+    transform: translateY($distance);
+  } @else if $direction == 'down' {
+    transform: translateY(-$distance);
+  } @else if $direction == 'left' {
+    transform: translateX($distance);
+  } @else if $direction == 'right' {
+    transform: translateX(-$distance);
+  }
+  
+  animation: slideIn#{$direction} $duration cubic-bezier(0.4, 0, 0.2, 1) forwards $delay;
+}
+
+@mixin pulse($scale: 1.05, $duration: 2s) {
+  animation: pulseAnimation $duration ease-in-out infinite;
+  
+  @keyframes pulseAnimation {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale($scale); }
+  }
+}
+
+@mixin loading-spinner($size: 40px, $color: $primary-color) {
+  width: $size;
+  height: $size;
+  border: #{math.div($size, 8)} solid alpha($color, 0.2);
+  border-top: #{math.div($size, 8)} solid $color;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+// Layout Mixins
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin grid-auto($min-width: 250px, $gap: $spacing-md) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax($min-width, 1fr));
+  gap: $gap;
+}
+
+// Responsive design mixins
+@mixin mobile {
+  @media (max-width: #{$mobile}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: #{$tablet}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$desktop}) {
+    @content;
+  }
+}
+
+// Form Validation Mixins
+@mixin form-group {
+  margin-bottom: $spacing-md;
+  
+  label {
+    display: block;
+    margin-bottom: $spacing-xs;
+    font-weight: 600;
+    color: $text-primary;
+  }
+  
+  .error-message {
+    color: $error-color;
+    font-size: $font-size-sm;
+    margin-top: $spacing-xs;
+    @include slideIn('up', 10px, 0.2s);
+  }
+  
+  .success-message {
+    color: $success-color;
+    font-size: $font-size-sm;
+    margin-top: $spacing-xs;
+    @include slideIn('up', 10px, 0.2s);
+  }
+}
+
+// Animations
+@keyframes fadeInAnimation {
+  to { opacity: 1; }
+}
+
+@keyframes slideInup {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIndown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInleft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInright {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
